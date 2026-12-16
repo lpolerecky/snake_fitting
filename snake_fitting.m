@@ -170,24 +170,37 @@ for central_point = 1:N
     % display results graphically (useful during debugging)
     if display_graphs
 
-        figure(1);
+        figure(111);
         subplot(2,1,1);
         hold off
 
         % add all data
         plot(x, y, 'ko', 'MarkerSize', 6, 'MarkerFaceColor','#bbbbbb');
+        xlim([min(x) max(x)]);
+        ylabel('s(t)')
+        xlabel('t')
 
         % mark selected (fitted) data points        
         hold on
         plot(xsel, ysel, 'ko', 'MarkerSize', 8, 'MarkerFaceColor','#888888');
+        
+        oo = n_optimal(central_point);
 
         % add model predictions
-        plot(xsel, y0, 'r-', 'linewidth', 3);
-        plot(xsel, y1, 'g-', 'linewidth', 3);
-        plot(xsel, y2, 'b-', 'linewidth', 3);
-        plot(xsel, y3, 'm-', 'linewidth', 3);
-        plot(xsel, y4, '--', 'color', '#00cccc', 'linewidth', 3);
-        plot(xsel, y5, '--', 'color', '#cccc00', 'linewidth', 3);
+        switch oo
+            case 0
+                plot(xsel, y0, 'r-', 'linewidth', 1.5);
+            case 1
+                plot(xsel, y1, 'r-', 'linewidth', 1.5);
+            case 2
+                plot(xsel, y2, 'r-', 'linewidth', 1.5);
+            case 3
+                plot(xsel, y3, 'r-', 'linewidth', 1.5);
+            case 4 
+                plot(xsel, y4, 'r-', 'linewidth', 1.5);
+            case 5
+                plot(xsel, y5, 'r-', 'linewidth', 1.5);
+        end
         %plot(x0, y6, 'k--', 'linewidth', 3);
 
         % add central point
@@ -198,18 +211,19 @@ for central_point = 1:N
 
         % plot 1st derivatives
         subplot(2,1,2);
-        hold off;
-        plot(xsel, dydx0, 'r-', 'linewidth', 3);
-        hold on;
-        plot(xsel, dydx1, 'g-', 'linewidth', 3);
-        plot(xsel, dydx2, 'b-', 'linewidth', 3);
-        plot(xsel, dydx3, 'm-', 'linewidth', 3);
-        plot(xsel, dydx4, '--', 'color', '#00cccc', 'linewidth', 3);
-        plot(xsel, dydx5, '--', 'color', '#cccc00', 'linewidth', 3);
-
-        % add prediction
-        plot(xs(central_point), dydxs(central_point), 'ks', 'MarkerSize', 17, 'LineWidth', 2);
-        title(sprintf('N_{optim} = %d', n_optimal(central_point)));
+        
+        if central_point == 1
+            hold off;
+            plot(xs(central_point), dydxs(central_point), 'ko', 'MarkerSize', 8, 'LineWidth', 1);
+            title(sprintf('N_{optim} = %d', n_optimal(central_point)));
+            ylabel('ds/dt')
+            xlabel('t')
+            xlim([min(x) max(x)]);
+            hold on
+        else
+            plot(xs(central_point), dydxs(central_point), 'ko', 'MarkerSize', 8, 'LineWidth', 1);
+            title(sprintf('N_{optim} = %d', n_optimal(central_point)));
+        end
 
         % make a pause
         if pause_after_each_fit>=2
@@ -273,5 +287,11 @@ end
         pval = 1 - fcdf(Fval, abs(df_factor), df(j));
 
     end
+
+if display_graphs == 0
+    fprintf(1,'Set display_graphs=1 if you want to observe the snake fitting.\n');
+else
+    fprintf(1,'Set display_graphs=0 if you do NOT want to observe the snake fitting.\n');
+end
 
 end % of the snake_fitting function

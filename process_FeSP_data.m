@@ -14,7 +14,8 @@ function process_FeSP_data(sig, ds)
 % - choose signal ('S', 'P', 'Fe2')
 % - specify the snake_half_length for the 1st and 2nd smoothing step
 % - specify the maximum polynomial order for the 1st and 2nd smoothing step
-% - set display_graphs to 1 if you want to view the progress of fitting
+% - SET DISPLAY_GRAPHS TO 1 OR 0 IF YOU DO, OR DO NOT, WANT TO OBSERVE THE 
+%   PROGRESS OF SNAKE FITTING (L.88)
 % - modify pause_after_each_fit to adjust the speed with which the
 %   snake-fitted data are displayed (effective only if display_graphs==1)
 %
@@ -34,8 +35,9 @@ function process_FeSP_data(sig, ds)
 % (i.e., without Lep), respectively.
 % The PNG output contains the corresponding graphs.
 %
-%% To run the scenarios implemented in this function, enter the following 
-% commands in Matlab console:
+%% To run the scenarios implemented in this function, enter one of the 
+% following commands in Matlab console:
+% process_FeSP_data('S',1)    % this also shows the snake fitting progress
 % process_FeSP_data('S',7373)
 % process_FeSP_data('S',7383)
 % process_FeSP_data('S',8373)
@@ -225,6 +227,25 @@ if dataset==8383 % experimental runs for pH 8.3/8.3
     taui = [25, 25, 25, 25, 25];
     %taui = [24, 61, 61, 65, 25]; % tested alternatives
     fignum0 = 30;
+
+end
+
+if dataset==1 % ONLY ONE experimental run
+
+    csvname = {'pH7383R5_updated.csv'};
+
+    switch signal
+        case 'S'
+            snake_half_length = {[9 6]};
+            max_n = {[5 4]};
+            Cin = 1.61;
+            fac = 1;
+    end
+
+    ref_id = 1;
+    taui = 25;
+    fignum0 = 1;
+    display_graphs = 1; % display snake fitting progress
 
 end
 
