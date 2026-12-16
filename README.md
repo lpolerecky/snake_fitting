@@ -8,7 +8,9 @@ The adaptive "snake-fitting" algorithm estimates time-derivatives (ds/dt) from a
 
 ## Application of snake-fitting
 
-The algorithm is applied in the Matlab function `process_FeSP_data.m`. In particular, it is used to estimate the net rate of a process removing a solute inside a well-mixed reactor based on the measured solute concentrations in the reactor effluent. The approach is based on a simple chemostat model,
+The algorithm is applied in the Matlab function `process_FeSP_data.m`. In particular, it is used to estimate the net rate of a process removing a solute inside a well-mixed reactor based on the measured solute concentrations in the reactor effluent.
+
+Mathematically, the approach is based on a simple chemostat model,
 ```math
 \frac{dC}{dt} = \frac{C_{in}-C}{\tau} - R_{net},
 ```
@@ -18,9 +20,9 @@ Based on this equation, there are two possible approaches to estimate the net re
 ```math
 R_{net} = \frac{C_{in}-C}{\tau} - \frac{dC}{dt}
 ```
-Thus, the rate is estimated using the measured time series of $C$ alone, combined with the known values of $\tau$ and $C_{in}$.
+Thus, the rate is estimated using solely the measured time series of $C$, combined with the known values of $\tau$ and $C_{in}$.
 
-The approach B combines signals measured with ($C_1$) and without ($C_2$) the removal process present inside the reactor. The chemostat model above implies that under these circumstances, the values of $C_1$ and $C_2$ vary over time according to:
+The approach B combines signals measured with ($C_1$) and without ($C_2$) the removal process present inside the reactor. The chemostat model above implies that, under these circumstances, the values of $C_1$ and $C_2$ vary over time according to:
 ```math
 \begin{array}{l}
 \frac{dC_1}{dt} = \frac{C_{in}-C_1}{\tau} - R_{net}, \\[4mm]
@@ -45,7 +47,7 @@ The data used in this example application was acquired in a study by Mingkai Ma,
 
 ## Running the application
 
-Instructions on how to run the functions `snake_fitting.m` and `process_FeSP_data.m` are explained at the beginning of the code.
+Instructions on how to run the functions `snake_fitting.m` and `process_FeSP_data.m` are explained at the beginning of the respective code.
 
 ## Examples of the model output
 
