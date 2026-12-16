@@ -1,6 +1,6 @@
 ## Adaptive snake-fitting
 
-The adaptive "snake-fitting" algorithm estimates time-derivatives (ds/dt) from a signal (s) measured at discrete time points. The approach is conceptually related to Savitzky–Golay filtering and local polynomial regression, but the order of the fitting polynomial is *dynamically selected* based on statistical testing rather than fixed. The algorithm is implemented as the Matlab function `snake_fitting.m`.
+The adaptive "snake-fitting" algorithm estimates time-derivatives (ds/dt) from a signal (s) measured at discrete time points. The approach is conceptually related to Savitzky–Golay filtering and local polynomial regression, but the order of the fitting polynomial is *dynamically selected* based on statistical testing rather than fixed. The algorithm is implemented as a Matlab function `snake_fitting.m`.
 
 <p align="center">
   <img width="300" src="output_png/snake_fitting2.gif">
@@ -8,7 +8,7 @@ The adaptive "snake-fitting" algorithm estimates time-derivatives (ds/dt) from a
 
 ## Application of snake-fitting
 
-The algorithm is applied in the Matlab function `process_FeSP_data.m`. In particular, it is used to estimate the net rate of a process removing a solute inside a well-mixed reactor based on the measured solute concentrations in the reactor effluent.
+The algorithm is applied in a Matlab function `process_FeSP_data.m`. In particular, it is used to estimate the net rate of a process removing a solute inside a well-mixed reactor based on the measured solute concentrations in the reactor effluent.
 
 Mathematically, the approach is based on a simple chemostat model,
 ```math
