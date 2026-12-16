@@ -7,9 +7,10 @@ The algorithm is applied in the Matlab function `process_FeSP_data.m`. In partic
 \frac{dC}{dt} = \frac{C_{in}-C}{\tau} - R_{net},
 ```
 where $C$ is the solute concentrations *inside* the reactor (equal to the *effluent* concentration), $C_{in}$ is the solute concentration in the reactor *influent*, $\tau$ is the *residence time* of the liquid inside the reactor, and $R_{net}$ is the *net* removal rate. Based on this equation, the net removal rate can be estimated according to
-$$
+```math
 R_{net} = \frac{C_{in}-C}{\tau} - \frac{dC}{dt},
-$$
+`$$
+```
 using the measured time series of $C$ and the known values of $\tau$ and $C_{in}$.
 
 The data used in this example application was acquired in a study by Mingkai Ma, Lubos Polerecky & Thilo Behrends, all from Utrecht University.
@@ -28,9 +29,12 @@ Instructions on how to run the functions `snake_fitting.m` and `process_FeSP_dat
 
 ## Examples of the model output
 
+<p align="center">
+  <img width="600" src="output_png/pH7383_S.png">
+</p>
 
 <p align="center">
-  <img width="400" src="output_png/pH7383_P.png">
+  <img width="600" src="output_png/pH7383_P.png">
 </p>
 
 ## Credits
